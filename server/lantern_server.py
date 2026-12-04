@@ -3109,12 +3109,16 @@ class Handler(BaseHTTPRequestHandler):
                 wanted = pattern.split("/")
                 if len(wanted) == len(segments) and all(w == s or (w == "{}" and s) for w, s in zip(wanted, segments)):
                     args = tuple(s for w, s in zip(wanted, segments) if w == "{}")
+                    found.append((wanted.count("{}"), methods, family, name, args))
+            if found:
+                # The most literal pattern answers, whatever its methods: GET homebrew/updates is a 405 with
+                # Allow: POST, not an id "updates" of homebrew/{} that is unknown (SPEC.md § 2.4).
+                found = [f for f in found if f[0] == min(w for w, *_ in found)]
+                for _, methods, family, name, args in found:
                     if method in methods:
                         return self.call(method, methods, family, getattr(self, name), args, query)
-                    found.append((methods, family, name, args))
-            if found:
-                every = tuple(m for methods, *_ in found for m in methods)
-                _, family, name, args = found[0]
+                every = tuple(m for _, methods, *_ in found for m in methods)
+                _, _, family, name, args = found[0]
                 return self.call(method, every, family, getattr(self, name), args, query)
         raise not_found("No such route on this server.")
 
