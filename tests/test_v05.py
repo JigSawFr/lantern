@@ -627,6 +627,24 @@ class StaticLibraries(unittest.TestCase):
         self.assertEqual(lib.homebrew[("switch", library.FROSTLINE)]["doc"]["package"]["file"][:18],
                          "/api/lantern/v1/fi")                                         # the library's own untouched
 
+    def test_suite_orders_names_as_the_text_does(self):
+        """L-2.3-6, § 21.1: a listing is sorted by the canonical caseless match of its names, not by simple folding."""
+        lib, out = self.export(page_size=100)
+        path = out / "v1/apps/switch/pages/1.json"
+        page = json.loads(path.read_text())
+        page["items"][0]["name"] = "Éclat du Verger"        # "e" before "frostline" canonically, after "moss" by casefold
+        page["items"].sort(key=lambda a: (ls.fold(a["name"]), a["id"]))
+        self.assertEqual(page["items"][0]["name"], "Éclat du Verger")
+        path.write_text(json.dumps(page))
+        code, report = run_suite("--static", str(out))
+        self.assertEqual(code, 0, report)
+        page["items"].sort(key=lambda a: (a["name"].casefold(), a["id"]))
+        self.assertEqual(page["items"][-1]["name"], "Éclat du Verger")
+        path.write_text(json.dumps(page))
+        code, report = run_suite("--static", str(out))
+        self.assertEqual(code, 1)
+        self.assertRegex(report, r"FAIL  § 21.1\s+static.pages.apps[^\n]*\n\s+apps of switch: not sorted by name")
+
     def test_suite_catches_a_broken_tree(self):
         """L-21.1-1: a page chain broken, a file of another size: FAIL."""
         _, out = self.export()
