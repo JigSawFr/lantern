@@ -10,6 +10,7 @@ signature must verify (§ 8.4), as from a server.
 import hashlib
 import json
 import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -19,6 +20,11 @@ JSON_LIMIT = 32 << 20                           # SPEC.md § 13: a JSON document
 RELATIVE = re.compile(r"^(?![a-zA-Z][a-zA-Z0-9+.-]*:)(?!/)(?!.*(?:^|/)\.\.(?:/|$))[^\\?#]+$")
 NOT_STATIC = ("changes", "sections", "saves", "encrypted_saves", "requests", "pairing", "signatures", "admin",
               "events", "peers", "sync")
+
+
+def fold(text):
+    """A name as SPEC.md § 2.3 compares names: Unicode's canonical caseless match (NFD, default case folding, NFD)."""
+    return unicodedata.normalize("NFD", unicodedata.normalize("NFD", text).casefold())
 
 
 def bind(**names):
@@ -158,9 +164,10 @@ class StaticChecks:
             items = self.pages_of(family, schema, p)
             wrong = [i for i in items if i.get("platform") != p]
             expect(not wrong, f"{family} of {p}: items of another platform")
-            names = [(i["name"].casefold(), i.get("id", i.get("title_id"))) for i in items]
             if family != "titles":
-                expect(names == sorted(names, key=lambda x: x[0]), f"{family} of {p}: not sorted by name")
+                # By name as § 2.3 compares names (the canonical caseless match), ties by id (§ 6.2, § 8.5).
+                names = [(fold(i["name"]), i["id"]) for i in items]
+                expect(names == sorted(names), f"{family} of {p}: not sorted by name, then id")
             if family != "titles":
                 first = self.doc(f"v1/{family}/{p}/pages/1.json", schema)
                 expect(first.get("total", len(items)) == len(items), f"{family} of {p}: total {first.get('total')}, "

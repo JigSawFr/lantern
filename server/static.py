@@ -112,7 +112,7 @@ def export(server_module, library, out, page_size=100, language="en", name="Lant
                                   lambda c, n, t: {"schema": 1, "items": c, "total": t, "next": n}):
                 put(rel, doc)
             titles = sorted((k for k, t in library.titles.items() if t["platform"] == p),
-                            key=lambda k: (library.titles[k]["name"].casefold(), library.titles[k]["title_id"]))
+                            key=lambda k: (ls.fold(library.titles[k]["name"]), library.titles[k]["title_id"]))
             docs = [imaged(json.loads(json.dumps(library.title_doc(k, prefs)))) for k in titles]
             for d in docs:
                 put(layout_path("title", p, d["title_id"]), {"schema": 1, **d})
