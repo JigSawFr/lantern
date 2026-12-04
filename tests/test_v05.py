@@ -645,6 +645,18 @@ class StaticLibraries(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertRegex(report, r"FAIL  § 21.1\s+static.pages.apps[^\n]*\n\s+apps of switch: not sorted by name")
 
+    def test_suite_warns_of_an_app_without_its_title(self):
+        """SPEC.md § 7.2, § 21.1: a library made from bare files has apps without a title: WARN, not FAIL."""
+        _, out = self.export(page_size=100)
+        path = out / "v1/titles/switch/pages/1.json"
+        page = json.loads(path.read_text())
+        gone = page["titles"].pop(0)
+        path.write_text(json.dumps(page))
+        (out / f"v1/titles/switch/{gone['title_id']}.json").unlink()
+        code, report = run_suite("--static", str(out))
+        self.assertEqual(code, 0, report)
+        self.assertRegex(report, r"WARN  § 21.1\s+static.titles[^\n]*\n\s+\d+ app\(s\) without their title's file")
+
     def test_suite_catches_a_broken_tree(self):
         """L-21.1-1: a page chain broken, a file of another size: FAIL."""
         _, out = self.export()
