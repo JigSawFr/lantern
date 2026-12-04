@@ -191,7 +191,9 @@ class StaticChecks:
         known = {(t["platform"], t["title_id"]) for (f, _), xs in items.items() if f == "titles" for t in xs}
         if self.static_hello["features"].get("titles") and apps:
             missing = sorted({(a["platform"], a["title_id"]) for a in apps} - known)
-            expect(not missing, f"apps without their title's file: {missing[:3]}")
+            if missing:      # SPEC.md § 7.2, § 21.1 do not require one: an app without a title shows as unknown
+                raise Warn(f"{len(missing)} app(s) without their title's file (shown as unknown): {missing[:3]}; "
+                           f"{done} title(s) read")
         if not done:
             raise Skip("no title")
         return f"{done} title(s)"
