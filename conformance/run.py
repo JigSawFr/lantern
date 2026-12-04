@@ -764,6 +764,8 @@ class Suite(checks_v05.NewFamilies, checks_v06.Sweep, checks_v07.Seven, checks_v
                        self.c_homebrew_updates)
             self.check("homebrew.updates-platform", "8.5", "Updates without a platform give 400",
                        self.c_homebrew_updates_unnamed)
+            self.check("homebrew.updates-get", "2.4", "GET on the POST-only updates route gives 405 with Allow: POST",
+                       self.c_homebrew_updates_get)
             self.check("homebrew.unknown", "8.1", "An unknown id gives 404", self.c_homebrew_unknown)
             self.check("homebrew.ambiguous", "4.3", "An id of two platforms gives 400 without a platform",
                        self.c_ambiguous)
@@ -1796,6 +1798,13 @@ class Suite(checks_v05.NewFamilies, checks_v06.Sweep, checks_v07.Seven, checks_v
     def c_homebrew_updates_unnamed(self):
         r = self.http.request("POST", self.api("/v1/homebrew/updates"), body={"schema": 1, "installed": []})
         self.expect_problem(r, [400], {"bad_request"})
+
+    def c_homebrew_updates_get(self):
+        r = self.http.request("GET", self.api("/v1/homebrew/updates"), platform=self.sample_platform())
+        self.expect_problem(r, [405], {"bad_request"})
+        allow = {m.strip().upper() for m in (r.header("Allow") or "").split(",") if m.strip()}
+        expect("POST" in allow, f"{r}: Allow {r.header('Allow')!r}, expected POST")
+        expect("GET" not in allow, f"{r}: Allow {r.header('Allow')!r} names GET")
 
     def c_homebrew_unknown(self):
         hid = "org.example.lantern-conformance-" + secrets.token_hex(4)
