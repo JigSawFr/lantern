@@ -271,6 +271,24 @@ class Events(Live):
         for query in ("wait=5", f"since={now['since']}&wait=-1", f"since={now['since']}&wait=soon"):
             self.assertEqual(self.call(f"/api/lantern/v1/changes?{query}")[0], 400)
 
+    def test_long_poll_limit(self):
+        """L-18.4-4: as many waiting long polls as limits.event_streams, counted apart from the streams; 429 beyond."""
+        now = self.call("/api/lantern/v1/changes")[2]
+        path = f"/api/lantern/v1/changes?since={now['since']}&wait=3"
+        answers = []
+        waiting = [threading.Thread(target=lambda: answers.append(self.call(path)[0])) for _ in range(2)]
+        for t in waiting:
+            t.start()
+        time.sleep(1)
+        status, headers, doc = self.call(path)
+        self.assertEqual((status, doc["code"]), (429, "slow_down"))
+        self.assertLessEqual(int(headers["Retry-After"]), 5)
+        self.assertEqual(self.stream().status, 200)             # the streams' places are not the polls'
+        for t in waiting:
+            t.join(10)
+        self.assertEqual(answers, [200, 200])
+        self.assertEqual(self.call(path.replace("wait=3", "wait=0"))[0], 200)       # the places were given back
+
     def test_limits_revocation_and_shutdown(self):
         """L-18.4-1, L-18.4-2, L-18.1-8, L-18.2-2: two streams a token, then 429; a frozen account's stream
         ends; shutdown on every stream when the server stops."""

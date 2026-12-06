@@ -1861,6 +1861,17 @@ une archive de *n* octets. Vecteurs de test : `vectors/encrypted-saves.json`.
   [L-9.4-3] Celui qui reprend un envoi (§ 9.3) garde l'en-tête qu'il a créé
   et chiffre de nouveau vers les mêmes octets, sans conserver le fichier
   chiffré.
+- Un client MUST garder l'archive d'une sauvegarde identique, octet pour
+  octet, depuis sa première lecture jusqu'à la fin de l'envoi, quel que soit
+  le nombre de passes (le condensat, l'envoi, chaque reprise) : le nonce du
+  bloc *i* ne dépend que de *i*, donc une archive qui a changé entre deux
+  passes scelle deux clairs sous une même clé et un même nonce, ce qui livre
+  leur XOR à qui détient les deux. [L-9.4-10] Il lit un instantané, ou un
+  fichier que rien n'écrit, et quand il n'en est pas sûr, il SHOULD garder
+  l'étiquette de 16 octets de chaque bloc à la première passe et la comparer
+  à celle qu'il obtient en le scellant de nouveau, puis arrêter l'envoi et
+  recommencer une autre sauvegarde, avec une nouvelle clé de fichier, si
+  l'une diffère. [L-9.4-11]
 
 **L'envoyer.** Comme toute sauvegarde (§ 9.2, § 9.3), avec son
 `encryption`, `{"scheme": "lantern-save-e2e-1", "key_id":
@@ -2548,6 +2559,11 @@ longues).
 - Au-delà d'`event_streams`, un serveur MUST répondre `429` `slow_down`,
   avec un `Retry-After` d'au plus `heartbeat` secondes : d'ici là, il a vu
   si un flux plus ancien du jeton écoute encore. [L-18.4-2]
+- Un serveur MUST aussi tenir au plus `event_streams` interrogations
+  longues d'un jeton en attente à la fois (pour un appelant anonyme : une
+  adresse), comptées à part de ses flux : un flux ne prend pas la place
+  d'une interrogation, ni l'inverse. Au-delà, la réponse est celle de la
+  ligne précédente. [L-18.4-4]
 - Un client SHOULD détenir un seul flux par serveur, et aucun tant qu'il
   n'a rien à montrer de ce que disent les événements. [L-18.4-3]
 
