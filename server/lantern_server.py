@@ -3357,21 +3357,29 @@ class Handler(BaseHTTPRequestHandler):
         self.allow(self.account, "events")
         start = self.event_start(since)
         deadline = time.monotonic() + min(int(wait), self.server.wait_limit)
-        while True:
-            with lib.changed:
-                found = self.visible_events(start)
-                left = deadline - time.monotonic()
-                if found or left <= 0 or self.server.stopping.is_set():
-                    if self.may("changes"):
-                        doc = lib.changes(since, platform)
-                        doc["added"] = [a for a in doc["added"] if not self.app_hidden(a)]
-                    else:
-                        doc = {"schema": 1, "added": [], "removed": [], "since": lib.token(lib.seq)}
-                    doc["events"] = [{"id": lib.token(seq), "event": e["event"], "data": data}
-                                     for seq, e, data in found]
-                    break
-                lib.changed.wait(min(left, 1.0))
-            lib.refresh(self.server.rescan)
+        # A waiting poll holds a place like a stream does, as many as a stream's, counted apart (§ 18.4).
+        key = ("poll",) + self.stream_key()
+        if not self.server.take_stream(key):
+            raise slow_down(self.server.heartbeat, f"At most {self.server.event_streams} long polls at once for a "
+                                                   "token (SPEC.md § 18.4).")
+        try:
+            while True:
+                with lib.changed:
+                    found = self.visible_events(start)
+                    left = deadline - time.monotonic()
+                    if found or left <= 0 or self.server.stopping.is_set():
+                        if self.may("changes"):
+                            doc = lib.changes(since, platform)
+                            doc["added"] = [a for a in doc["added"] if not self.app_hidden(a)]
+                        else:
+                            doc = {"schema": 1, "added": [], "removed": [], "since": lib.token(lib.seq)}
+                        doc["events"] = [{"id": lib.token(seq), "event": e["event"], "data": data}
+                                         for seq, e, data in found]
+                        break
+                    lib.changed.wait(min(left, 1.0))
+                lib.refresh(self.server.rescan)
+        finally:
+            self.server.release_stream(key)
         self.send_doc(200, doc, {"Cache-Control": "no-store"})
 
     # Events (SPEC.md § 18).

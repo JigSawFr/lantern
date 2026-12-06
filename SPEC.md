@@ -1645,6 +1645,16 @@ Test vectors: `vectors/encrypted-saves.json`.
   random source, for each backup. [L-9.4-3] One that resumes an upload
   (§ 9.3) keeps the header it made and encrypts again to the same bytes,
   without keeping the encrypted file.
+- A client MUST keep the archive of a backup the same, byte for byte, from
+  the first time it reads it to the end of the upload, whatever the number
+  of passes (the digest, the sending, each resumption): chunk *i* has a
+  nonce made of *i* alone, so an archive that changed between two passes
+  seals two plaintexts under one key and one nonce, which gives their XOR
+  to whoever holds both. [L-9.4-10] It reads a snapshot, or a file nothing
+  writes, and when it cannot be sure, it SHOULD keep each chunk's 16-byte
+  tag from the first pass and compare it with the one it makes when it
+  seals the chunk again, then stop the upload and start another backup,
+  with a new file key, if one differs. [L-9.4-11]
 
 **Sending it.** As any backup (§ 9.2, § 9.3), with its `encryption`,
 `{"scheme": "lantern-save-e2e-1", "key_id": "0a1b2c3d4e5f6071"}`, in the
@@ -2251,6 +2261,10 @@ that cuts long responses).
 - Beyond `event_streams`, a server MUST answer `429` `slow_down`, with a
   `Retry-After` of `heartbeat` seconds at most: by then it has seen whether
   an older stream of the token still listens. [L-18.4-2]
+- A server MUST also hold at most `event_streams` long polls of a token
+  waiting at once (an anonymous caller: an address), counted apart from its
+  streams: a stream does not take the place of a poll, nor a poll that of
+  a stream. Beyond it, the answer is that of the line above. [L-18.4-4]
 - A client SHOULD hold one stream per server, and none while it has
   nothing to show of what events tell. [L-18.4-3]
 
@@ -3605,6 +3619,11 @@ None. The well-known URI suffix `lantern` (§ 4.2) and the `Lantern-*` request a
   - Events (§ 18.1): the events after a resumed token come before the
     stream's first heartbeat, which tells a client it caught up
     (`L-18.1-10`).
+  - Events (§ 18.4): the long polls a token leaves waiting are bounded by
+    `event_streams` too, counted apart from its streams (`L-18.4-4`).
+  - Encrypted backups (§ 9.4): the archive stays the same, byte for byte,
+    through every pass of an upload, since a chunk's nonce is its index
+    alone (`L-9.4-10`, `L-9.4-11`).
   - Mirrors (§ 19.2): plain HTTP on loopback too, for testing, as § 2
     allows.
   - Releases (§ 3.6): each version of the text released by a tag
