@@ -32,7 +32,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPOSITORY = "JigSawFr/lantern"
+REPOSITORY = "boreale-labs/lantern"
 SITE = "https://lantern.boreale.dev"
 
 

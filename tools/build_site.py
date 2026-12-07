@@ -59,7 +59,7 @@ from boreale_site import CODES, LANGUAGES, OG_LOCALES, fill, folder  # noqa: E40
 
 SITE = ROOT / "site"
 SPEC = ROOT / "SPEC.md"
-REPO = "https://github.com/JigSawFr/lantern"
+REPO = "https://github.com/boreale-labs/lantern"
 # This site in boreale-site's sites.json: its address (SITE_URL), its
 # utm_source on the links to Boréale's other sites, its place in the menu of
 # Boréale's sites. The audience is counted by Umami Cloud, only from its own
@@ -808,13 +808,13 @@ release workflow, and not changed since.</p>
 <h2 id="verify">Verify a release</h2>
 <p>With the <a href="https://cli.github.com/">GitHub CLI</a>, download the release, check the attestation of each
 file you use, then their sums:</p>
-<pre tabindex="0"><code>gh release download spec-v{v} --repo JigSawFr/lantern
-gh attestation verify lantern-{v}.zip --repo JigSawFr/lantern
+<pre tabindex="0"><code>gh release download spec-v{v} --repo boreale-labs/lantern
+gh attestation verify lantern-{v}.zip --repo boreale-labs/lantern
 sha256sum --check --ignore-missing SHA256SUMS</code></pre>
 <p><code>gh attestation verify</code> fails when the file was not built by a workflow of
-<code>JigSawFr/lantern</code>, or was changed after. To also require the release workflow itself:</p>
-<pre tabindex="0"><code>gh attestation verify lantern-{v}.zip --repo JigSawFr/lantern \\
-  --signer-workflow JigSawFr/lantern/.github/workflows/release.yml</code></pre>
+<code>boreale-labs/lantern</code>, or was changed after. To also require the release workflow itself:</p>
+<pre tabindex="0"><code>gh attestation verify lantern-{v}.zip --repo boreale-labs/lantern \\
+  --signer-workflow boreale-labs/lantern/.github/workflows/release.yml</code></pre>
 <p>An implementation names the version it follows, and the conformance suite of that release checks it
 (<a href="{root}conformance/">conformance levels</a>).</p>
 <h2 id="schemas">The schemas at their address</h2>

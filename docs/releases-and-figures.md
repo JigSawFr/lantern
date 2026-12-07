@@ -10,7 +10,7 @@ and their SHA-256 sums. The release workflow builds them reproducibly from
 the tag and has GitHub attest their provenance; to check a file:
 
 ```sh
-gh attestation verify lantern-0.11.zip --repo JigSawFr/lantern
+gh attestation verify lantern-0.11.zip --repo boreale-labs/lantern
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 

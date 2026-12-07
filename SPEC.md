@@ -355,7 +355,7 @@ repository's release workflow (a build provenance attestation, SLSA). To
 check an asset:
 
 ```sh
-gh attestation verify lantern-0.9.zip --repo JigSawFr/lantern
+gh attestation verify lantern-0.9.zip --repo boreale-labs/lantern
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
@@ -474,7 +474,7 @@ return the same document, with or without a token. [L-4.2-1]
 
 A platform is a lower-case name: 1 to 32 letters, digits and `-`, starting
 with a letter or a digit. The names are those of
-[Atlas](https://github.com/JigSawFr/Atlas) where Atlas has one (`switch`,
+[Atlas](https://github.com/boreale-labs/Atlas) where Atlas has one (`switch`,
 `steam`, `gog`, `xbox`); for the others, this text adds `3ds` (the New
 Nintendo 3DS and the 3DS family), `vita` (PlayStation Vita), `ps4`,
 `android`, `ios` (iOS, iPadOS and tvOS), `windows`, `macos`, `linux` (any

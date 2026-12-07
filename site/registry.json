@@ -5,7 +5,7 @@
     {
       "name": "Lantern reference server",
       "kind": "server",
-      "url": "https://github.com/JigSawFr/lantern/tree/main/server",
+      "url": "https://github.com/boreale-labs/lantern/tree/main/server",
       "licence": "MIT",
       "language": "Python (standard library)",
       "draft": "0.11",
@@ -30,7 +30,7 @@
     {
       "name": "Lantern SDK, Python server toolkit",
       "kind": "server",
-      "url": "https://github.com/JigSawFr/lantern-sdk/tree/main/python",
+      "url": "https://github.com/boreale-labs/lantern-sdk/tree/main/python",
       "licence": "MIT",
       "language": "Python (Flask, FastAPI, ASGI/WSGI adapters)",
       "draft": "0.11",
@@ -54,7 +54,7 @@
     {
       "name": "Lantern SDK, TypeScript server toolkit",
       "kind": "server",
-      "url": "https://github.com/JigSawFr/lantern-sdk/tree/main/typescript",
+      "url": "https://github.com/boreale-labs/lantern-sdk/tree/main/typescript",
       "licence": "MIT",
       "language": "TypeScript (node:http, Hono)",
       "draft": "0.11",

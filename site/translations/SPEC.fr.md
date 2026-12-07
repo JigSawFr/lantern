@@ -432,7 +432,7 @@ dépôt (une attestation de provenance de build, SLSA). Pour vérifier un
 fichier :
 
 ```sh
-gh attestation verify lantern-0.9.zip --repo JigSawFr/lantern
+gh attestation verify lantern-0.9.zip --repo boreale-labs/lantern
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
@@ -563,7 +563,7 @@ MUST renvoyer le même document, avec ou sans jeton. [L-4.2-1]
 
 Une plateforme est un nom en minuscules : 1 à 32 lettres, chiffres et `-`,
 commençant par une lettre ou un chiffre. Les noms sont ceux
-d'[Atlas](https://github.com/JigSawFr/Atlas) lorsqu'Atlas en a un
+d'[Atlas](https://github.com/boreale-labs/Atlas) lorsqu'Atlas en a un
 (`switch`, `steam`, `gog`, `xbox`) ; pour les autres, ce texte ajoute `3ds`
 (la New Nintendo 3DS et la famille 3DS), `vita` (PlayStation Vita), `ps4`,
 `android`, `ios` (iOS, iPadOS et tvOS), `windows`, `macos`, `linux` (tout
