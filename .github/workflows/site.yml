@@ -32,7 +32,7 @@ jobs:
     permissions:
       contents: read
       pages: read   # asked by the reusable workflow (the site's address)
-    uses: JigSawFr/boreale-site/.github/workflows/site.yml@2eff9e23f330e5d601f89ecc8bb908466b9eff3d # v1.2.0
+    uses: boreale-labs/boreale-site/.github/workflows/site.yml@2eff9e23f330e5d601f89ecc8bb908466b9eff3d # v1.2.0
     with:
       # The specification's drafts are SPEC.md at their commits (git show): the whole history.
       fetch_depth: 0

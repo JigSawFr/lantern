@@ -467,7 +467,7 @@ class Releases(unittest.TestCase):
                          "vectors/grants.json", "examples/v1/apps.json", "LICENSES/CC-BY-4.0.txt"} <= members)
         self.assertFalse([m for m in members if "__pycache__" in m or m.startswith(("site/", "tests/"))])
         notes = (Path(tmp.name) / "notes.md").read_text()
-        self.assertIn(f"gh attestation verify lantern-{v}.zip --repo JigSawFr/lantern", notes)
+        self.assertIn(f"gh attestation verify lantern-{v}.zip --repo boreale-labs/lantern", notes)
         self.assertIn(f"- {v} (", notes)                                        # its Changes
         wrong = self.release(Path(tmp.name) / "c", "--tag", "spec-v0.1")
         self.assertEqual(wrong.returncode, 1)

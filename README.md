@@ -6,7 +6,7 @@
 
 **Lantern&nbsp;·&nbsp;protocol&nbsp;·&nbsp;game&nbsp;libraries**
 
-[![conformance](https://github.com/JigSawFr/lantern/actions/workflows/conformance.yml/badge.svg)](https://github.com/JigSawFr/lantern/actions/workflows/conformance.yml)
+[![conformance](https://github.com/boreale-labs/lantern/actions/workflows/conformance.yml/badge.svg)](https://github.com/boreale-labs/lantern/actions/workflows/conformance.yml)
 [![status: Draft](https://img.shields.io/badge/status-Draft-orange.svg)](SPEC.md)
 [![license: MIT and CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue.svg)](#-license-and-credits)
 
@@ -51,7 +51,7 @@ python3 -m server --library ~/games
 
 ## 📦 Install
 
-Lantern is a text, not a program: nothing to install. Implementing it takes the [JSON Schemas](schemas/v1/), the [OpenAPI description](openapi.yaml), the [test vectors](vectors/) and the [conformance suite](conformance/run.py), all to be released with each version of the text (no version is released yet; [how releases will be built and checked](docs/releases-and-figures.md)). Client and server libraries are in [lantern-sdk](https://github.com/JigSawFr/lantern-sdk) (coming soon), and [PlayShelf](https://shelf.boreale.dev/?utm_source=github&utm_medium=readme) will be the first client.
+Lantern is a text, not a program: nothing to install. Implementing it takes the [JSON Schemas](schemas/v1/), the [OpenAPI description](openapi.yaml), the [test vectors](vectors/) and the [conformance suite](conformance/run.py), all to be released with each version of the text (no version is released yet; [how releases will be built and checked](docs/releases-and-figures.md)). Client and server libraries are in [lantern-sdk](https://github.com/boreale-labs/lantern-sdk) (coming soon), and [PlayShelf](https://shelf.boreale.dev/?utm_source=github&utm_medium=readme) will be the first client.
 
 ## 📖 Documentation
 
@@ -64,7 +64,7 @@ Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), wh
 
 ## 🧭 How it's made
 
-[![Human-led, AI-assisted](https://raw.githubusercontent.com/JigSawFr/boreale/main/branding/badge-ai.svg)](https://boreale.dev/how/?utm_source=github&utm_medium=readme)
+[![Human-led, AI-assisted](https://raw.githubusercontent.com/boreale-labs/boreale/main/branding/badge-ai.svg)](https://boreale.dev/how/?utm_source=github&utm_medium=readme)
 
 Lantern is built by [JigSawFr](https://github.com/JigSawFr), a full-stack
 engineer who has shipped production software for years, with AI coding

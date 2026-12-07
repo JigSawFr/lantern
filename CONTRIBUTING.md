@@ -3,7 +3,7 @@
 Lantern is an open protocol: its text, its schemas, its conformance suite
 and its reference server live here, and every change to the protocol
 starts here. Client and server libraries live in
-[lantern-sdk](https://github.com/JigSawFr/lantern-sdk).
+[lantern-sdk](https://github.com/boreale-labs/lantern-sdk).
 
 ## Questions and problems
 

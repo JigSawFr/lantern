@@ -30,4 +30,4 @@ This repository: SPEC.md, `schemas/`, `openapi.yaml`, `conformance/` and
 `server/`. The reference server is a reference, not a product: run it to
 test, not to serve a library on the Internet. A flaw in the client and
 server libraries belongs to
-[lantern-sdk](https://github.com/JigSawFr/lantern-sdk/security).
+[lantern-sdk](https://github.com/boreale-labs/lantern-sdk/security).
