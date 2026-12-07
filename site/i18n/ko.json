@@ -5,7 +5,7 @@
   "privacy_1": "이 사이트는 쿠키를 사용하지 않으며, 브라우저에는 헤더에서 고른 언어만 저장합니다. 다른 사이트에서 아무것도 불러오지 않습니다. 글꼴, 이미지, 스크립트는 모두 이 사이트에서 제공됩니다.",
   "privacy_2": "방문은 유럽 연합(프랑크푸르트)의 <a href=\"https://umami.is/\" rel=\"noreferrer\">Umami Cloud</a>로 쿠키 없이 집계합니다. 조회된 페이지마다 해당 페이지, 이전 페이지, 브라우저, 시스템, 기기 종류, 화면 크기, 언어, 국가를 기록합니다. IP 주소는 국가를 파악하고 방문을 구분하는 데 쓰이며, 방문 기록과 함께 보관되지 않습니다. 집계는 6개월간 보관되고, 무엇이 읽히는지 아는 데만 쓰이며, 판매하거나 공유하지 않습니다. Umami의 정책: <a href=\"https://umami.is/privacy\" rel=\"noreferrer\">umami.is/privacy</a>.",
   "footer_trademarks": "Nintendo, Sony, Google, Apple, Microsoft와 제휴하거나 그 승인을 받지 않았습니다. 각 플랫폼의 이름은 해당 회사의 상표입니다.",
-  "title_home": "Lantern · 게임 라이브러리 서버를 위한 개방형 프로토콜",
+  "title_home": "Lantern — 게임 라이브러리 서버를 위한 개방형 프로토콜",
   "description_home": "Lantern은 자기 게임을 위해 집에서 돌리는 게임 라이브러리 서버와 그것을 읽는 홈브류와 앱 사이의 개방형 버전 관리 프로토콜로, Aurore가 도는 모든 플랫폼을 지원합니다. 초안 {draft}.",
   "title_spec": "명세 · Lantern",
   "description_spec": "Lantern 프로토콜, 초안 {draft}: 플랫폼과 그 프로필, 탐색, 페어링, 라이브러리, SHA-256으로 확인하는 다운로드, 게임 정보, 홈브류와 게임 이식, 세이브 백업과 그 암호화, 치트, 이벤트, 로컬 네트워크 공유, 동기화, 정적 라이브러리, 오류와 한도.",
