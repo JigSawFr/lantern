@@ -5,7 +5,7 @@
   "privacy_1": "This site sets no cookie, and keeps nothing in your browser but the language you choose in its header. It loads nothing from another site: its fonts, images and scripts are served with it.",
   "privacy_2": "It counts its visits with <a href=\"https://umami.is/\" rel=\"noreferrer\">Umami Cloud</a>, in the European Union (Frankfurt), without cookie. For each page seen: the page, the page you came from, your browser, system and kind of device, your screen's size, your language and your country. Your IP address is used to tell your country and to tell visits apart, and is not kept with them. The counts are kept six months, used only to know what is read, and never sold or shared. Umami's policy: <a href=\"https://umami.is/privacy\" rel=\"noreferrer\">umami.is/privacy</a>.",
   "footer_trademarks": "Not affiliated with or endorsed by Nintendo, Sony, Google, Apple or Microsoft. The names of their platforms are their trademarks.",
-  "title_home": "Lantern · An open protocol for game library servers",
+  "title_home": "Lantern — An open protocol for game library servers",
   "description_home": "Lantern is an open, versioned protocol between the game library servers people run at home for their own games and the homebrews and apps that read them, on every platform Aurore runs on. Draft {draft}.",
   "title_spec": "Specification · Lantern",
   "description_spec": "The Lantern protocol, draft {draft}: platforms and their profiles, discovery, pairing, the library, downloads checked by SHA-256, game data, homebrew and game ports, save backups and their encryption, cheats, events, sharing on the LAN, sync, static libraries, errors and limits.",
