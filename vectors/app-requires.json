@@ -380,6 +380,94 @@
    ],
    "decision": "install",
    "reasons": 0
+  },
+  {
+   "name": "A nup, on a device that says it has a launcher",
+   "app": {
+    "id": "a_nup",
+    "platform": "switch",
+    "title_id": "0100ABCD00010000",
+    "app_id": "0100ABCD00010000",
+    "type": "base",
+    "version_code": 0,
+    "size": 100,
+    "format": "nup",
+    "requires": [
+     "sd-launcher"
+    ]
+   },
+   "formats": [
+    "nsp",
+    "nsz",
+    "xci",
+    "xcz",
+    "nup"
+   ],
+   "satisfies": [
+    "fs-compression",
+    "sd-launcher"
+   ],
+   "installed": [],
+   "decision": "install",
+   "reasons": 0
+  },
+  {
+   "name": "A nup, on a device with no launcher",
+   "app": {
+    "id": "a_nup2",
+    "platform": "switch",
+    "title_id": "0100ABCD00010000",
+    "app_id": "0100ABCD00010000",
+    "type": "base",
+    "version_code": 0,
+    "size": 100,
+    "format": "nup",
+    "requires": [
+     "sd-launcher"
+    ]
+   },
+   "formats": [
+    "nsp",
+    "nsz",
+    "xci",
+    "xcz",
+    "nup"
+   ],
+   "satisfies": [
+    "fs-compression"
+   ],
+   "installed": [],
+   "decision": "unavailable",
+   "reasons": 1
+  },
+  {
+   "name": "A nup, for a client that does not know the format",
+   "app": {
+    "id": "a_nup3",
+    "platform": "switch",
+    "title_id": "0100ABCD00010000",
+    "app_id": "0100ABCD00010000",
+    "type": "base",
+    "version_code": 0,
+    "size": 100,
+    "format": "nup",
+    "requires": [
+     "sd-launcher"
+    ]
+   },
+   "formats": [
+    "nsp",
+    "nsz",
+    "xci",
+    "xcz"
+   ],
+   "satisfies": [
+    "fs-compression",
+    "sd-launcher"
+   ],
+   "installed": [],
+   "decision": "unavailable",
+   "reasons": 1
   }
  ],
  "variants": {
@@ -426,6 +514,19 @@
     "version_code": 0,
     "size": 500,
     "format": "xci"
+   },
+   {
+    "id": "a_nup",
+    "platform": "switch",
+    "title_id": "0100ABCD00010000",
+    "app_id": "0100ABCD00010000",
+    "type": "base",
+    "version_code": 0,
+    "size": 100,
+    "format": "nup",
+    "requires": [
+     "sd-launcher"
+    ]
    }
   ],
   "preferred": "a_small"

@@ -97,6 +97,15 @@ class Nine:
             expect(doc["items"] == [], f"format={value}: {len(doc['items'])} app(s), expected none")
         return f"{len(formats)} format(s): {', '.join(formats)}; an unknown one gives an empty list"
 
+    def c_nup_launcher(self):
+        """L-A.1-1: every Switch app of format nup says requires sd-launcher (Annex A.1)."""
+        apps = [a for a in self.library() if a["platform"] == "switch" and a["format"] == "nup"]
+        if not apps:
+            raise Skip("no Switch app of format nup")
+        wrong = [a["id"] for a in apps if "sd-launcher" not in (a.get("requires") or [])]
+        expect(not wrong, f"a nup without requires sd-launcher: {', '.join(wrong[:5])}")
+        return f"{len(apps)} nup app(s), each with sd-launcher"
+
     # What the device can install (SPEC.md § 6.3).
 
     def c_missing_formats(self):

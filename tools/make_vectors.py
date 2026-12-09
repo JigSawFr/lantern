@@ -315,6 +315,12 @@ def app_requires_vectors():
         ("An update above the version an installed app includes", app("a_new_up", "update", 262144), known, provided, [lz4]),
         ("Included, but by an app not installed", app("a_up2", "update", 196608), known, provided, [plain]),
         ("A base is never an included update", app("a_base", version=196608), known, provided, [lz4]),
+        ("A nup, on a device that says it has a launcher", app("a_nup", fmt="nup", requires=["sd-launcher"]),
+         known + ["nup"], provided + ["sd-launcher"], []),
+        ("A nup, on a device with no launcher", app("a_nup2", fmt="nup", requires=["sd-launcher"]),
+         known + ["nup"], provided, []),
+        ("A nup, for a client that does not know the format", app("a_nup3", fmt="nup", requires=["sd-launcher"]),
+         known, provided + ["sd-launcher"], []),
     ]
     install = []
     for name, a, formats, satisfies, installed in cases:
@@ -322,7 +328,8 @@ def app_requires_vectors():
         install.append({"name": name, "app": a, "formats": formats, "satisfies": satisfies, "installed": installed,
                         "decision": decision, "reasons": len(why)})
     variants = [app("a_big", fmt="nsz", size=900), app("a_req", requires=["sigpatch"], size=10),
-                app("a_small", fmt="nsz", size=500), app("a_tie", fmt="xci", size=500)]
+                app("a_small", fmt="nsz", size=500), app("a_tie", fmt="xci", size=500),
+                app("a_nup", fmt="nup", requires=["sd-launcher"], size=100)]
     chosen = client.prefer_variant(variants)["id"]
     # A server's side (SPEC.md § 6.3): the library, what the device has, what it can install, what is left.
     library = [app("b_base"), app("b_lz4", version=65536, requires=["fs-compression", "sigpatch"], includes=merged),
@@ -355,6 +362,31 @@ def app_requires_vectors():
                "has formats or satisfies, and counts as installed through includes (§ 6.3). The library of the "
                "missing cases is `library`; each case lists the ids it gives.",
                install=install, variants={"apps": variants, "preferred": chosen}, library=library, missing=missing)
+
+
+def nup_vectors():
+    """Where a client writes a `nup`, and in which parts (SPEC.md Annex A.1, L-A.1-2, L-A.1-4)."""
+    base, gib = "0100ABCD00010000", 1 << 30
+    cases = [
+        ("A plain title, one file", "Frostline Tales", base, 0, 6 * gib, False),
+        ("A card that is not FAT32: one file whatever its size", "Frostline Tales", base, 65536, 9 * gib, False),
+        ("FAT32, under the limit", "Frostline Tales", base, 0, 4 * gib - 1, True),
+        ("FAT32, one byte over: two parts", "Frostline Tales", base, 0, 4 * gib, True),
+        ("FAT32, three parts", "Frostline Tales", base, 196608, 9 * gib, True),
+        ("Characters the file systems forbid are taken out", 'Dr. Who?: A "Game" <1>/2|3*', base, 0, 10, True),
+        ("Spaces and dots at the ends are trimmed", "  ..Ember.. ", base, 0, 10, True),
+        ("Nothing is left of the title", '??//::', base, 0, 10, True),
+        ("A long title is cut under 255 bytes", "é" * 200, base, 0, 10, True),
+        ("A long title, in parts, keeps room for .001", "x" * 300, base, 0, 5 * gib, True),
+    ]
+    out = []
+    for name, title, app_id, version, size, fat32 in cases:
+        files = client.nup_files(title, app_id, version, size, fat32)
+        out.append({"name": name, "title": title, "app_id": app_id, "version_code": version, "size": size,
+                    "fat32": fat32, "files": files})
+    return doc("nup-placement", "Where a client writes a `nup` and in which parts (SPEC.md Annex A.1, L-A.1-2, "
+               "L-A.1-4): `files` are the paths and sizes it writes, each first as `<path>.part` (L-A.1-3). A part "
+               "holds 4 294 967 295 bytes at most; every file name stays under 255 bytes.", cases=out)
 
 
 def server_missing(library, installed, want, formats, satisfies):
@@ -761,7 +793,7 @@ def static_vectors():
 def everything():
     return {"signatures": signature_vectors(), "homebrew-signatures": homebrew_vectors(), "spki": spki_vectors(),
             "paths": path_vectors(), "version-codes": version_vectors(), "requires": requires_vectors(),
-            "app-requires": app_requires_vectors(), "rating-caps": cap_vectors(), "ed25519-refused": ed25519_vectors(), "encrypted-saves": e2e_vectors(),
+            "app-requires": app_requires_vectors(), "nup-placement": nup_vectors(), "rating-caps": cap_vectors(), "ed25519-refused": ed25519_vectors(), "encrypted-saves": e2e_vectors(),
             "grants": grant_vectors(), "sync-merge": sync_vectors(), "static-layout": static_vectors(),
             "canonical-json": canonical_vectors(), "chunks": chunk_vectors()}
 

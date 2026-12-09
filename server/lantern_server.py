@@ -8,7 +8,7 @@ A reference, not a product: it shows what SPEC.md asks of a server in
 standard-library Python, and passes conformance/run.py.
 
 Apps (SPEC.md § 6): every package below DIR (dot folders, homebrew/ and
-cheats/ skipped). A Switch package (.nsp, .nsz, .xci, .xcz) is identified by
+cheats/ skipped). A Switch package (.nsp, .nsz, .xci, .xcz, .nup) is identified by
 DIR/library.json when it lists the file, otherwise by the `[0100ABCD00010000]`
 and `[v196608]` in its name; its title id and type follow from the app id.
 A package of another platform (.cia, .vpk, .pkg, .apk: SPEC.md Annex A) is
@@ -28,7 +28,9 @@ An .nsz whose NCZ files carry the magic NCZSECT2 or NCZSECT3 (server/ncz.py) say
 `requires` `ncz-sparse` or `ncz-lz4`; an entry's own `requires` replaces that.
 An .nsp whose name holds `[LZ4]` (any case) is a package stored with the
 firmware's compression layer: its app says `requires` `fs-compression` and
-`sigpatch` (SPEC.md Annex A.1). An entry may also give `requires` (tokens) and
+`sigpatch` (SPEC.md Annex A.1). A .nup is placed, not installed: its app always
+says `requires` `sd-launcher`, in addition to what an entry gives (Annex A.1,
+L-A.1-1). An entry may also give `requires` (tokens) and
 `includes` ([{"app_id", "version_code"}]) itself, which replace that; the same
 game may be listed in several variants (SPEC.md § 6.1).
 
@@ -364,7 +366,7 @@ SWITCH_LZ4 = ["fs-compression", "sigpatch"]             # what a [LZ4] .nsp take
 # platform's installer installs), the roots a manifest may write to, and the
 # areas a port's data_root may lie in (which the user approves once).
 PROFILES = {
-    "switch": {"id": ID16, "title": re.compile(r"^[0-9A-F]{12}[02468ACE]000$"), "types": ("base", "update", "dlc"), "formats": ("nsp", "nsz", "xci", "xcz"),
+    "switch": {"id": ID16, "title": re.compile(r"^[0-9A-F]{12}[02468ACE]000$"), "types": ("base", "update", "dlc"), "formats": ("nsp", "nsz", "xci", "xcz", "nup"),
                "build_id": re.compile(r"^[0-9A-F]{1,64}$"), "homebrew": {"nro": "/switch/{id}/{id}.nro", "ovl": "/switch/.overlays/{file}", "zip": None},
                "roots": ("/switch/{id}/", "/config/{id}/", "/atmosphere/", "/switch/.overlays/"),
                "areas": ("/switch/", "/config/")},
@@ -1204,6 +1206,10 @@ class Library:
                     app["requires"] = list(dict.fromkeys(requires))
             else:
                 self.skip(rel + " (requires)", f"requires is at most {REQUIRES_MAX} tokens of a-z, 0-9 and - (SPEC.md § 6.1)")
+        if platform == "switch" and ext == "nup":    # a package a launcher runs, never installed (Annex A.1, L-A.1-1)
+            app["requires"] = list(dict.fromkeys(list(app.get("requires", [])) + ["sd-launcher"]))[:REQUIRES_MAX]
+            if "sd-launcher" not in app["requires"]:
+                app["requires"][-1] = "sd-launcher"
         includes = entry.get("includes")
         if includes is not None:
             if isinstance(includes, list) and len(includes) <= INCLUDES_MAX and all(
