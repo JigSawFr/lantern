@@ -246,6 +246,8 @@ REQS = {
     # Draft 0.9 (checks_v09.py).
     "apps.format": ["L-6.2-7"], "missing.formats": ["L-6.3-1", "L-6.3-3"], "missing.satisfies": ["L-6.3-1", "L-6.3-3"],
     "missing.arrays": ["L-6.3-2"], "missing.includes": ["L-6.3-4"],
+    # The Switch's nup (Annex A.1).
+    "apps.nup": ["L-A.1-1"],
     # Draft 0.11 (checks_v11.py).
     "transport.tls": ["L-2-10"], "transport.hsts": ["L-2-11"], "handshake.uid": ["L-4.2-9"],
     "cache.immutable": ["L-14-5"],
@@ -310,6 +312,8 @@ CLIENT_RULES = [
     ("22.3", ["L-22.3-1"], "A chunk index checked (its bytes, its file, its chunks) before it is used"),
     ("22.3", ["L-22.3-2", "L-22.3-3"], "Each chunk, then the whole file, checked; nothing written beyond its size"),
     ("22.3", ["L-22.3-4"], "The whole file read when an index, a chunk or a source fails"),
+    ("A.1", ["L-A.1-2", "L-A.1-3", "L-A.1-4", "L-A.1-5"],
+     "A nup is placed under /Games/, through a .part file, in parts under 4 GiB on FAT32, replaced once checked"),
     ("A.7", ["L-A.7-2", "L-A.7-3"], "A browser client: over HTTPS, to servers its browser trusts, no warning accepted"),
     ("A.7", ["L-A.7-4"], "A browser client's key: WebCrypto, not extractable, in IndexedDB; no cookie"),
     ("A.7", ["L-A.7-5", "L-A.7-6"], "A static library read without preflights; a download checked before it is "
@@ -696,6 +700,7 @@ class Suite(checks_v05.NewFamilies, checks_v06.Sweep, checks_v07.Seven, checks_v
             self.check("missing.base", "6.3", "Missing: with base, the games not installed", self.c_missing_base)
             self.check("missing.malformed", "12", "A malformed body gives 400 bad_request", self.c_malformed)
             self.check("apps.format", "6.2", "format filters; a format no app has gives an empty list", self.c_apps_format)
+            self.check("apps.nup", "A.1", "A nup says requires sd-launcher", self.c_nup_launcher)
             self.check("missing.formats", "6.3", "Missing with formats: only the apps of those formats",
                        self.c_missing_formats)
             self.check("missing.satisfies", "6.3", "Missing with satisfies: only the apps whose requires are provided",

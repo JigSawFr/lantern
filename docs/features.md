@@ -76,6 +76,9 @@ The protocol's features, version by version, moved out of the README. [SPEC.md](
     sums and build provenance attestations (below);
   - a suite that reads the mirrors' bytes (`--fetch-mirrors`) and fills a
     peer's slots, and unit tests that run in a few minutes.
+- **Next (not numbered yet)**: the Switch's `nup`, a package that a launcher on the console runs from the SD
+  card: the format `nup`, the `requires` token `sd-launcher`, and how a client places it (under `/Games/`, in parts
+  under 4 GiB on FAT32) instead of installing it. Additions only: `schema` stays 1.
 - **What 0.11 adds**: TLS 1.2 at least on both sides, `Strict-Transport-Security` for a server that browsers
   reach, a `uid` that is a random UUID of version 4 or 7 in lower case, and `immutable` for what an address names
   by its SHA-256; the suite checks them. Annex E says that no name is registered with IANA.

@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "about": "Lantern test vectors (https://lantern.boreale.dev/spec/). Fictional keys, tokens and names; MIT.",
+ "vectors": "nup-placement",
+ "description": "Where a client writes a `nup` and in which parts (SPEC.md Annex A.1, L-A.1-2, L-A.1-4): `files` are the paths and sizes it writes, each first as `<path>.part` (L-A.1-3). A part holds 4 294 967 295 bytes at most; every file name stays under 255 bytes.",
+ "cases": [
+  {
+   "name": "A plain title, one file",
+   "title": "Frostline Tales",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 6442450944,
+   "fat32": false,
+   "files": [
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v0].nup",
+     "size": 6442450944
+    }
+   ]
+  },
+  {
+   "name": "A card that is not FAT32: one file whatever its size",
+   "title": "Frostline Tales",
+   "app_id": "0100ABCD00010000",
+   "version_code": 65536,
+   "size": 9663676416,
+   "fat32": false,
+   "files": [
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v65536].nup",
+     "size": 9663676416
+    }
+   ]
+  },
+  {
+   "name": "FAT32, under the limit",
+   "title": "Frostline Tales",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 4294967295,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v0].nup",
+     "size": 4294967295
+    }
+   ]
+  },
+  {
+   "name": "FAT32, one byte over: two parts",
+   "title": "Frostline Tales",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 4294967296,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v0].nup.001",
+     "size": 4294967295
+    },
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v0].nup.002",
+     "size": 1
+    }
+   ]
+  },
+  {
+   "name": "FAT32, three parts",
+   "title": "Frostline Tales",
+   "app_id": "0100ABCD00010000",
+   "version_code": 196608,
+   "size": 9663676416,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v196608].nup.001",
+     "size": 4294967295
+    },
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v196608].nup.002",
+     "size": 4294967295
+    },
+    {
+     "path": "/Games/Frostline Tales [0100ABCD00010000][v196608].nup.003",
+     "size": 1073741826
+    }
+   ]
+  },
+  {
+   "name": "Characters the file systems forbid are taken out",
+   "title": "Dr. Who?: A \"Game\" <1>/2|3*",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 10,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/Dr. Who A Game 123 [0100ABCD00010000][v0].nup",
+     "size": 10
+    }
+   ]
+  },
+  {
+   "name": "Spaces and dots at the ends are trimmed",
+   "title": "  ..Ember.. ",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 10,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/Ember [0100ABCD00010000][v0].nup",
+     "size": 10
+    }
+   ]
+  },
+  {
+   "name": "Nothing is left of the title",
+   "title": "??//::",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 10,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/game [0100ABCD00010000][v0].nup",
+     "size": 10
+    }
+   ]
+  },
+  {
+   "name": "A long title is cut under 255 bytes",
+   "title": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 10,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé [0100ABCD00010000][v0].nup",
+     "size": 10
+    }
+   ]
+  },
+  {
+   "name": "A long title, in parts, keeps room for .001",
+   "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "app_id": "0100ABCD00010000",
+   "version_code": 0,
+   "size": 5368709120,
+   "fat32": true,
+   "files": [
+    {
+     "path": "/Games/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [0100ABCD00010000][v0].nup.001",
+     "size": 4294967295
+    },
+    {
+     "path": "/Games/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [0100ABCD00010000][v0].nup.002",
+     "size": 1073741825
+    }
+   ]
+  }
+ ]
+}

@@ -2771,10 +2771,11 @@ platforms are open: no profile yet (Annex A.8).
 - **Versions.** `version_code`: the integer title version, as the system
   reads it (`196608` for `v196608`); `version_name`: the display version of
   the game's control data (`1.3.0`).
-- **Formats**: `nsp`, `nsz`, `xci`, `xcz`. The extensions of the compressed
-  packages (`nsz`, `xcz`) that most installers cannot read are not formats of
-  their own: an app says them with `requires` (below), so that the list of
-  formats stays these four.
+- **Formats**: `nsp`, `nsz`, `xci`, `xcz`, `nup`. The extensions of the
+  compressed packages (`nsz`, `xcz`) that most installers cannot read are not
+  formats of their own: an app says them with `requires` (below), so that
+  the installable formats stay these four. `nup` is the fifth, a package that
+  is placed, not installed (below).
 - **`requires` tokens** (§ 6.1). A package may be stored in a way the
   console reads only with help; the tokens say what it takes:
 
@@ -2784,9 +2785,41 @@ platforms are open: no profile yet (Annex A.8).
   | `sigpatch` | A system that runs packages whose signatures were not made by the platform maker's tools, that is, with its signature checks patched. |
   | `ncz-sparse` | An `nsz` or `xcz` that holds NCZ files with counter offsets, for a base stored sparse. |
   | `ncz-lz4` | An `nsz` or `xcz` that holds NCZ files which keep the platform's LZ4 blocks decompressed. |
+  | `sd-launcher` | A launcher that the user put on the console and that runs packages from the SD card: the package is placed there, never installed. A client cannot check it: the user says it has one, in its settings. |
 
   A client that does not know a token does not install the app (§ 6.1). A
   plain package, and a standard `nsz` or `xcz`, have no `requires`.
+- **Placed packages (`nup`).** A `nup` is one file that holds a game, with
+  the updates and add-ons merged in it, for a launcher to run from the SD
+  card. Its ids are those of the game it holds, and one `title_id` serves a
+  game made for both consoles. The
+  console's installer never sees it, and a client that does not know the
+  format ignores it already (`L-6.1-3`). A server MUST give every app of
+  format `nup` the token `sd-launcher`. [L-A.1-1] Where the same game is also
+  offered as an `nsp`, Annex B.15 then prefers the `nsp`, which has fewer
+  `requires`. The server gives `includes` (§ 6.1) the base, updates and add-ons
+  the file holds, so that a client does not offer the platform's update over
+  it. A `nup` that holds an update alone is an app of type `update`.
+- **Placing a `nup`.** A client that offers a `nup` places it and never
+  installs it: it keeps its own list of the packages it placed and gives it as
+  installed to `/v1/apps/missing` (§ 6.3), without reading the console, and
+  removing a game removes its files, never the launcher's saves. It MUST:
+  - write the file only as `/Games/<name> [<app_id>][v<version_code>].nup`,
+    `<name>` being the title with `/`, `\`, `:`, `"`, `*`, `?`, `<`, `>`, `|`
+    and control characters taken out (those that § 8.2 and the FAT file
+    systems forbid), the spaces and dots at its ends trimmed, and cut so that
+    the whole name stays under 255 bytes (`game` when nothing is left), and
+    never elsewhere without the user's consent (`L-8.3-4`); [L-A.1-2]
+  - write to a temporary file of the same card, named with the suffix
+    `.part`, check the SHA-256 of the whole file, and only then rename it,
+    so that an interrupted download leaves nothing that a launcher takes for a
+    complete package; [L-A.1-3]
+  - on a card in FAT32, which holds no file of 4 GiB or more, write parts
+    of 4 294 967 295 bytes at most, named `….nup.001`, `….nup.002`, and so
+    on, in order, in the same folder; the `sha256` stays that of the whole
+    file, checked as the parts are written; [L-A.1-4]
+  - replace the file of an older `version_code` of the same `app_id` only
+    once the new one is complete and checked; [L-A.1-5]
 - **Paths**: `/` is the SD card's root.
 - **Cheats.** Atmosphère's text format. `build_id`: upper-case hex, 1 to 64
   digits; Atmosphère names its files with the first 16, those of the main
@@ -3327,6 +3360,7 @@ A reading aid for § 15 and § 16, from the requirements that carry the weight. 
 - signs every request that carries a bound token, and never sends its private key (`L-5.4-3`, `L-5.4-4`);
 - checks a download's SHA-256, and for a file put together from chunks, each chunk and then the whole (`L-6.6-5`, `L-22.3-2`);
 - installs an app only when it knows its `format` and every `requires` token and can satisfy them, and never an update that an installed app already includes (`L-6.1-3`, `L-6.1-4`, `L-6.1-5`);
+- places a `nup` under `/Games/`, through a `.part` file, in parts under 4 GiB on FAT32, and replaces an older version only once the new one is checked (`L-A.1-2` to `L-A.1-5`);
 - treats a mirror or a peer as untrusted and sends it no credential (`L-19.1-1`, `L-19.1-2`);
 - checks a homebrew's signature and pins its author's key (`L-8.4-2`, `L-8.4-3`);
 - never sends the save key to a server or a peer, and refuses a mistyped phrase (`L-9.4-2`, `L-9.4-7`);
@@ -3749,3 +3783,13 @@ None. The well-known URI suffix `lantern` (§ 4.2) and the `Lantern-*` request a
     does so for its chunk indexes, as it did for its images.
   - Annex E: RFC 9114, 6797, 9562 and 8246; E.3 says that nothing is registered.
   - The suite checks the four rules a server shows (`conformance/checks_v11.py`).
+- Next (not numbered yet): a package a launcher runs from the SD card, for the
+  Switch. Additions only: `schema` stays 1.
+  - Format `nup` and the token `requires: sd-launcher` (Annex A.1): the
+    package is placed under `/Games/`, never installed. A server gives the
+    token to every `nup` (`L-A.1-1`); a client writes it only there, through a
+    temporary file, in parts under 4 GiB on FAT32, and replaces an older version
+    once the new one is checked (`L-A.1-2` to `L-A.1-5`).
+  - `includes` says what a `nup` holds. No new platform: a `nup` is a `switch`
+    app, and Switch 2 games use the same ids.
+  - Vectors: `vectors/app-requires.json`, `vectors/nup-placement.json` (the names and the parts).

@@ -40,7 +40,9 @@ for the conformance suite to apply to what a server serves.
 - version codes (Annex A): version_code() and version_name() per profile;
 - packages a device cannot use (§ 6.1): install_decision(), the format and
   `requires` tokens a client knows and meets, and included(), the update an
-  installed app already contains; prefer_variant(), Annex B.15's choice.
+  installed app already contains; prefer_variant(), Annex B.15's choice;
+- placed packages (Annex A.1): nup_files(), where a client writes a `nup` and in
+  which parts.
 
 The roots are those of the Switch's profile, and of the draft Linux one
 (Annex A.6). A client installs nothing of a platform it has no profile for
@@ -538,6 +540,31 @@ def included(app, installed):
     return any(i.get("app_id") == app.get("app_id") and isinstance(i.get("version_code"), int)
                and i["version_code"] >= app["version_code"]
                for a in installed for i in a.get("includes") or [])
+
+
+NUP_FORBIDDEN = re.compile(r'[/\\:"*?<>|\x00-\x1f\x7f]')
+NUP_PART = 4294967295       # a file on FAT32 holds 4 GiB - 1 bytes at most
+
+
+def nup_files(title, app_id, version_code, size, fat32):
+    """Where a client writes a `nup` (SPEC.md Annex A.1, L-A.1-2, L-A.1-4): [{"path", "size"}], one file, or
+    on FAT32 parts of NUP_PART bytes at most, `.001`, `.002`… in order. The file is written as `….part` first
+    (L-A.1-3), which is not in this list."""
+    suffix = f" [{app_id}][v{version_code}].nup"
+    budget = 255 - len(suffix.encode()) - (4 if fat32 and size > NUP_PART else 0)
+    name = NUP_FORBIDDEN.sub("", title).strip(" .")
+    while len(name.encode()) > budget:
+        name = name[:-1]
+    name = name.rstrip(" .") or "game"
+    base = f"/Games/{name}{suffix}"
+    if not fat32 or size <= NUP_PART:
+        return [{"path": base, "size": size}]
+    parts, left, n = [], size, 1
+    while left > 0:
+        take = min(left, NUP_PART)
+        parts.append({"path": f"{base}.{n:03d}", "size": take})
+        left, n = left - take, n + 1
+    return parts
 
 
 def prefer_variant(variants):
